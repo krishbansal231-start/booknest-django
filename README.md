@@ -1,6 +1,10 @@
 # BookNest: Django Bookshop Website
 
-**Student names / Roll numbers / Section:** _(fill in for all 5 members)_
+Devishi Grover -2502140132
+Aryan Jaiswal -2502140138
+Krish Bansal - 2502140033
+Mohit Bhawnani - 2502140044
+Vibhor - 2502140133
 
 ## Objective
 Build a multi-page Django website that demonstrates URL routing, views, template inheritance, static files and form handling.
