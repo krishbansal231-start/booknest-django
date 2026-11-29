@@ -44,13 +44,13 @@ Python 3, Django 5, HTML5, CSS3, a little JavaScript, SQLite (Django's built-in 
 
 ## How to run
 ```bash
-git clone <repo-url>
-cd <repo-folder>
+git clone https://github.com/krishbansal231-start/booknest-django.git
+cd booknest-django
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate        
 pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+python3 manage.py migrate
+python3 manage.py runserver
 ```
 Open http://127.0.0.1:8000/
 
@@ -67,7 +67,12 @@ website/
 ```
 
 ## Screenshots
-_(add after running the project)_
+<img width="1512" height="982" alt="Screenshot 2026-11-29 at 9 14 51 PM" src="https://github.com/user-attachments/assets/203cd810-e97b-4069-98ac-4127f59cd07d" />
+
+<img width="1512" height="982" alt="Screenshot 2026-11-29 at 9 14 59 PM" src="https://github.com/user-attachments/assets/84a031a7-0ca2-4d44-9245-3fc599cfb412" />
+
+
+
 
 ## Known limitations
 - Books are stored in `data.py`, not the database.
