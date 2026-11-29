@@ -1,0 +1,42 @@
+/* ===== Home page ===== */
+
+.hero { background: var(--mist); border-bottom: 1px solid var(--line); padding: 3rem 0 0; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: end; }
+.hero-copy { padding-bottom: 3rem; }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); max-width: 14ch; }
+.hero p { max-width: 46ch; color: var(--muted); }
+.search { display: flex; gap: .5rem; margin: 1.5rem 0 1rem; max-width: 480px; }
+.search input { flex: 1; padding: .65rem 1rem; border: 2px solid var(--line); border-radius: 999px; font: inherit; }
+.search input:focus { border-color: var(--teal); outline: none; }
+
+/* The memorable element: a shelf of clickable book spines */
+.shelf { display: flex; align-items: flex-end; gap: 6px; padding: 0 1rem; border-bottom: 10px solid var(--ink); }
+.spine {
+  display: flex; align-items: center; justify-content: center; width: 54px; height: var(--h);
+  background: var(--c); color: var(--white); text-decoration: none; border-radius: 3px 3px 0 0;
+  writing-mode: vertical-rl; font-family: var(--font-head); font-weight: 700; font-size: .95rem;
+  padding: .75rem 0; transition: transform .2s;
+}
+.spine:hover { transform: translateY(-10px); }
+.spine span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
+
+.section { padding-top: 3rem; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+
+.category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.category { display: flex; flex-direction: column; gap: .25rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+.category:hover { border-color: var(--teal); background: var(--mist); }
+.category .icon { font-size: 1.8rem; }
+.category small { color: var(--muted); }
+
+.promo { margin-top: 3rem; background: var(--teal); color: var(--white); padding: 2rem 0; }
+.promo h2 { margin-bottom: .25rem; }
+.promo p { margin: 0; }
+.promo-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-copy { padding-bottom: 1rem; }
+  .spine { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .spine { transition: none; } }

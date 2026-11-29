@@ -1,0 +1,80 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/home.css' %}">{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>Find the book you will finish tonight.</h1>
+      <p>Hand-picked novels, science, history and picture books from independent authors.</p>
+      <form class="search" action="{% url 'website:books' %}" method="get" role="search">
+        <label for="q" class="sr-only">Search books</label>
+        <input id="q" type="search" name="q" placeholder="Search by title or author">
+        <button class="btn btn-accent" type="submit">Search</button>
+      </form>
+      <p><a class="btn btn-primary" href="{% url 'website:books' %}">Browse all books</a></p>
+    </div>
+
+    <ul class="shelf" aria-label="Featured books">
+      {% for book in spine_books %}
+      <li>
+        <a class="spine" href="{% url 'website:book_detail' book.slug %}" style="--c: {{ book.color }}; --h: {{ forloop.counter|add:'14' }}0px">
+          <span>{{ book.title }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Shop by category</h2>
+  <div class="category-grid">
+    {% for cat in categories %}
+    <a class="category" href="{% url 'website:books' %}?category={{ cat.slug }}">
+      <span class="icon" aria-hidden="true">{{ cat.icon }}</span>
+      <strong>{{ cat.name }}</strong>
+      <small>{{ cat.blurb }}</small>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Readers' favourites</h2>
+    <a href="{% url 'website:books' %}">See all books</a>
+  </div>
+  <div class="book-grid">
+    {% for book in featured %}{% include "website/_book_card.html" %}{% endfor %}
+  </div>
+</section>
+
+<section class="promo">
+  <div class="container promo-row">
+    <div>
+      <h2>New here? Create a free account.</h2>
+      <p>Save your details once and order faster next time.</p>
+    </div>
+    {% if user.is_authenticated %}
+      <a class="btn btn-accent" href="{% url 'website:books' %}">Keep browsing</a>
+    {% else %}
+      <a class="btn btn-accent" href="{% url 'website:signup' %}">Sign up</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>New on the shelf</h2>
+    <a href="{% url 'website:books' %}">See all books</a>
+  </div>
+  <div class="book-grid">
+    {% for book in new_arrivals %}{% include "website/_book_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endblock %}
