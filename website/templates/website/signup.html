@@ -1,0 +1,27 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Sign up{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <form class="auth-card" method="post" action="{% url 'website:signup' %}" novalidate>
+    {% csrf_token %}
+    <h1>Create your account</h1>
+
+    {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+
+    <button class="btn btn-primary" type="submit">Sign up</button>
+
+    <p class="alt">Already have an account? <a href="{% url 'website:login' %}">Log in</a></p>
+    <p class="alt"><a href="{% url 'website:home' %}">Back to Home</a></p>
+  </form>
+</div>
+{% endblock %}

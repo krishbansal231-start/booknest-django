@@ -1,0 +1,11 @@
+/* ===== Login and Sign up ===== */
+.auth-wrap { display: flex; justify-content: center; padding: 3rem 0 1rem; }
+.auth-card { width: min(440px, 100%); padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.auth-card h1 { font-size: 1.7rem; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.field input { width: 100%; padding: .65rem .9rem; border: 2px solid var(--line); border-radius: var(--radius); font: inherit; }
+.field input:focus { border-color: var(--teal); outline: none; }
+.field-error { margin: .3rem 0 0; color: #B3261E; font-size: .9rem; }
+.auth-card .btn { width: 100%; text-align: center; }
+.alt { margin: 1rem 0 0; text-align: center; color: var(--muted); }
