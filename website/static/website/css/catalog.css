@@ -1,0 +1,33 @@
+/* ===== Books, Book detail, About, Contact ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.page { padding-top: 2rem; }
+.narrow { max-width: 720px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.5rem; }
+.filters input, .filters select { padding: .6rem 1rem; border: 2px solid var(--line); border-radius: 999px; font: inherit; background: var(--white); }
+.filters input { flex: 1; min-width: 200px; }
+.count { color: var(--muted); }
+.empty { padding: 2rem; text-align: center; background: var(--mist); border-radius: var(--radius); }
+
+.breadcrumb { font-size: .9rem; color: var(--muted); margin-bottom: 1.5rem; }
+.detail { display: grid; grid-template-columns: minmax(200px, 320px) 1fr; gap: 2.5rem; align-items: start; }
+.cover.big { font-size: 1.6rem; padding: 1.5rem; }
+.big-price { font-size: 1.5rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 1.25rem 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+.related { margin-top: 3rem; }
+
+.values { display: grid; gap: .75rem; margin: 1rem 0 1.5rem; }
+.values li { padding: 1rem; border-left: 4px solid var(--saffron); background: var(--mist); border-radius: 0 var(--radius) var(--radius) 0; }
+
+.contact-form { display: grid; gap: .5rem; margin: 1.5rem 0; }
+.contact-form label { font-weight: 600; margin-top: .5rem; }
+.contact-form input, .contact-form textarea { padding: .65rem .9rem; border: 2px solid var(--line); border-radius: var(--radius); font: inherit; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--teal); outline: none; }
+.contact-form .btn { justify-self: start; margin-top: .75rem; }
+
+@media (max-width: 760px) {
+  .detail { grid-template-columns: 1fr; }
+  .cover.big { max-width: 260px; }
+}

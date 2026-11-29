@@ -1,0 +1,28 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Contact{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/catalog.css' %}">{% endblock %}
+
+{% block content %}
+<div class="container page narrow">
+  <h1>Contact us</h1>
+  <p>Ask about a book or request an order. This is a demo form and the message is not stored.</p>
+
+  <form class="contact-form" method="post" action="{% url 'website:contact' %}" novalidate>
+    {% csrf_token %}
+    <label for="name">Name</label>
+    <input id="name" type="text" name="name" value="{{ name }}" required>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" value="{{ email }}" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" required>{{ message }}</textarea>
+
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+
+  <p><a href="{% url 'website:home' %}">Back to Home</a></p>
+</div>
+{% endblock %}

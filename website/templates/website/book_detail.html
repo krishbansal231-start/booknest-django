@@ -1,0 +1,46 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}{{ book.title }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/catalog.css' %}">{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'website:home' %}">Home</a> /
+    <a href="{% url 'website:books' %}">Books</a> /
+    <a href="{% url 'website:books' %}?category={{ category.slug }}">{{ category.name }}</a>
+  </nav>
+
+  <div class="detail">
+    <div class="cover big" style="--c: {{ book.color }}"><span>{{ book.title }}</span></div>
+
+    <div class="detail-info">
+      <h1>{{ book.title }}</h1>
+      <p class="author">by {{ book.author }}</p>
+      <p class="price big-price">₹{{ book.price }} <span class="rating">★ {{ book.rating }}</span></p>
+      <p>{{ book.blurb }}</p>
+      <dl class="facts">
+        <dt>Category</dt><dd>{{ category.name }}</dd>
+        <dt>Pages</dt><dd>{{ book.pages }}</dd>
+      </dl>
+
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary" href="{% url 'website:contact' %}?book={{ book.slug }}">Request this book</a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'website:login' %}">Log in to request this book</a>
+      {% endif %}
+      <a class="btn btn-ghost" href="{% url 'website:books' %}">Back to all books</a>
+    </div>
+  </div>
+
+  {% if related %}
+  <section class="related">
+    <h2>More in {{ category.name }}</h2>
+    <div class="book-grid">
+      {% for book in related %}{% include "website/_book_card.html" %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

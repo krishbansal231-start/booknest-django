@@ -1,0 +1,24 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/catalog.css' %}">{% endblock %}
+
+{% block content %}
+<div class="container page narrow">
+  <h1>About BookNest</h1>
+  <p>BookNest is a small online bookshop that stocks titles from independent Indian authors and publishers. We read every book before it reaches the shelf.</p>
+
+  <h2>What we care about</h2>
+  <ul class="values">
+    <li><strong>Independent voices.</strong> Most of our catalogue comes from authors you will not find on big retail charts.</li>
+    <li><strong>Honest descriptions.</strong> Every blurb is written by someone who finished the book.</li>
+    <li><strong>Readers of all ages.</strong> From picture books to popular science, there is a shelf for everyone at home.</li>
+  </ul>
+
+  <p>
+    <a class="btn btn-primary" href="{% url 'website:books' %}">Browse the books</a>
+    <a class="btn btn-ghost" href="{% url 'website:contact' %}">Talk to us</a>
+  </p>
+</div>
+{% endblock %}
