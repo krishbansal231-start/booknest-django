@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BookNest{% endblock %} | BookNest</title>
+  <link rel="stylesheet" href="{% static 'website/css/base.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% include "website/_header.html" %}
+
+  {% if messages %}
+  <div class="container messages" role="status">
+    {% for message in messages %}
+    <p class="message {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "website/_footer.html" %}
+  <script src="{% static 'website/js/nav.js' %}"></script>
+</body>
+</html>

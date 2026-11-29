@@ -1,0 +1,10 @@
+<article class="book-card">
+  <a class="cover" href="{% url 'website:book_detail' book.slug %}" style="--c: {{ book.color }}" tabindex="-1" aria-hidden="true">
+    <span>{{ book.title }}</span>
+  </a>
+  <div class="book-info">
+    <h3><a href="{% url 'website:book_detail' book.slug %}">{{ book.title }}</a></h3>
+    <p class="author">{{ book.author }}</p>
+    <p class="price">₹{{ book.price }} <span class="rating">★ {{ book.rating }}</span></p>
+  </div>
+</article>

@@ -1,0 +1,30 @@
+{% with current=request.resolver_match.url_name %}
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="{% url 'website:home' %}">Book<span>Nest</span></a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="{% url 'website:home' %}" {% if current == 'home' %}class="active"{% endif %}>Home</a></li>
+        <li><a href="{% url 'website:books' %}" {% if current == 'books' or current == 'book_detail' %}class="active"{% endif %}>Books</a></li>
+        <li><a href="{% url 'website:about' %}" {% if current == 'about' %}class="active"{% endif %}>About</a></li>
+        <li><a href="{% url 'website:contact' %}" {% if current == 'contact' %}class="active"{% endif %}>Contact</a></li>
+      </ul>
+      <div class="auth-links">
+        {% if user.is_authenticated %}
+          <span class="greeting">Hi, {{ user.first_name|default:user.username }}</span>
+          <form method="post" action="{% url 'website:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost">Log out</button>
+          </form>
+        {% else %}
+          <a class="btn btn-ghost" href="{% url 'website:login' %}">Log in</a>
+          <a class="btn btn-primary" href="{% url 'website:signup' %}">Sign up</a>
+        {% endif %}
+      </div>
+    </nav>
+  </div>
+</header>
+{% endwith %}
